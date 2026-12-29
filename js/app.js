@@ -61,8 +61,8 @@ function hydrateConfig() {
   $("nandiPlace").textContent = SITE_CONFIG.nandiText.place;
 
   $("blessingsLine").textContent = SITE_CONFIG.blessingsLine;
-  $("heroBride").textContent = c.brideShort;
   $("heroGroom").textContent = c.groomShort;
+  $("heroBride").textContent = c.brideShort;
   $("heroSubLine").textContent = SITE_CONFIG.heroSubLine;
 
   $("shlokaInvocation").textContent = SITE_CONFIG.invocation;
@@ -81,10 +81,10 @@ function hydrateConfig() {
   $("bigDateText").textContent = SITE_CONFIG.weddingDateDisplay;
   $("bigDayText").textContent = `${SITE_CONFIG.weddingDayDisplay} • वाराणसी`;
 
-  $("brideCardName").textContent = c.brideFull;
-  $("brideCardParents").textContent = `${c.brideParents}\n${c.brideCity}`;
   $("groomCardName").textContent = c.groomFull;
   $("groomCardParents").textContent = `${c.groomParents}\n${c.groomCity}`;
+  $("brideCardName").textContent = c.brideFull;
+  $("brideCardParents").textContent = `${c.brideParents}\n${c.brideCity}`;
 
   $("eventsList").innerHTML = SITE_CONFIG.events
     .map(
@@ -322,11 +322,11 @@ function initBlessingPetalShower() {
   ).observe(wrap);
 
   const TYPES = [
-    { kind: "petal", c1: "#C9354B", c2: "#8F1828", rx: 9.6, ry: 6.2 },
-    { kind: "petal", c1: "#E48D9A", c2: "#C25B6B", rx: 8.6, ry: 5.6 },
+    { kind: "petal", c1: "#D13B73", c2: "#981B4C", rx: 9.6, ry: 6.2 },
+    { kind: "petal", c1: "#F09BB8", c2: "#CC5B87", rx: 8.8, ry: 5.7 },
     { kind: "petal", c1: "#F4A62A", c2: "#D86D14", rx: 8.2, ry: 5.1 },
-    { kind: "petal", c1: "#FFF8EC", c2: "#E7DAC0", rx: 7.2, ry: 4.4 },
-    { kind: "spark", c1: "#FFE89E", c2: "#C29B48", rx: 2.5, ry: 2.5 }
+    { kind: "petal", c1: "#FFF5FA", c2: "#EAD3DF", rx: 7.2, ry: 4.4 },
+    { kind: "spark", c1: "#FFD9E8", c2: "#D14D83", rx: 2.6, ry: 2.6 }
   ];
 
   const particles = [];
@@ -377,8 +377,8 @@ function initBlessingPetalShower() {
     [shivaOrigin, parvatiOrigin].forEach((o, i) => {
       const pulse = 1 + Math.sin(frame * 0.05 + i) * 0.14;
       const g = ctx.createRadialGradient(o.x, o.y, 1, o.x, o.y, 28 * pulse);
-      g.addColorStop(0, "rgba(255, 240, 190, 0.44)");
-      g.addColorStop(1, "rgba(255, 240, 190, 0)");
+      g.addColorStop(0, "rgba(255, 214, 232, 0.46)");
+      g.addColorStop(1, "rgba(255, 214, 232, 0)");
       ctx.fillStyle = g;
       ctx.beginPath();
       ctx.arc(o.x, o.y, 28 * pulse, 0, Math.PI * 2);
@@ -418,7 +418,7 @@ function initBlessingPetalShower() {
       if (p.t.kind === "spark") {
         const rg = ctx.createRadialGradient(0, 0, 0, 0, 0, p.t.rx * 2.2);
         rg.addColorStop(0, p.t.c1);
-        rg.addColorStop(1, "rgba(255,232,158,0)");
+        rg.addColorStop(1, "rgba(255,217,232,0)");
         ctx.fillStyle = rg;
         ctx.beginPath();
         ctx.arc(0, 0, p.t.rx * 2.2, 0, Math.PI * 2);
@@ -474,7 +474,7 @@ function setupShlokaWordReveal() {
   update();
 }
 
-/* ==================== 8. LAZY OVAL SCRATCH CARD (UNLOCKS COUNTDOWN TOO) ==================== */
+/* ==================== 8. LAZY OVAL SCRATCH CARD (ROSE-GOLD BLUSH FOIL) ==================== */
 let scratchReady = false;
 function initScratchCardLazy() {
   const section = $("dateRevealSection");
@@ -515,11 +515,11 @@ function initScratchCard() {
 
     ctx.globalCompositeOperation = "source-over";
     const grad = ctx.createLinearGradient(0, 0, w, h);
-    grad.addColorStop(0, "#E4CFA0");
-    grad.addColorStop(0.28, "#C29B48");
-    grad.addColorStop(0.55, "#E8C5B8");
-    grad.addColorStop(0.8, "#B48636");
-    grad.addColorStop(1, "#DFC487");
+    grad.addColorStop(0, "#F4D4E1");
+    grad.addColorStop(0.28, "#D493AF");
+    grad.addColorStop(0.54, "#F7DCE7");
+    grad.addColorStop(0.78, "#C67E9D");
+    grad.addColorStop(1, "#EFC8D9");
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, w, h);
 
@@ -528,12 +528,12 @@ function initScratchCard() {
       const gy = Math.random() * h;
       const gs = Math.random() * 2 + 0.5;
       ctx.fillStyle = Math.random() > 0.45
-        ? `rgba(255,250,235,${(Math.random() * 0.55).toFixed(2)})`
-        : `rgba(110,68,26,${(Math.random() * 0.25).toFixed(2)})`;
+        ? `rgba(255,246,250,${(Math.random() * 0.6).toFixed(2)})`
+        : `rgba(140,22,74,${(Math.random() * 0.22).toFixed(2)})`;
       ctx.fillRect(gx, gy, gs, gs);
     }
 
-    ctx.fillStyle = "#5B1820";
+    ctx.fillStyle = "#8C164A";
     ctx.textAlign = "center";
     ctx.font = '600 18px "Tiro Devanagari Hindi", serif';
     ctx.fillText("शुभ तिथि के लिए", w / 2, h / 2 - 8);
@@ -551,7 +551,7 @@ function initScratchCard() {
       vx: (Math.random() - 0.5) * 5.2,
       vy: -2.5 - Math.random() * 3.5,
       s: 4 + Math.random() * 5,
-      c: ["#C9354B", "#E48D9A", "#F4A62A", "#C29B48", "#FFF8EC"][Math.floor(Math.random() * 5)],
+      c: ["#C43E75", "#F09BB8", "#9E1F54", "#F4A62A", "#FFF5FA"][Math.floor(Math.random() * 5)],
       a: 1,
       rot: Math.random() * Math.PI
     }));
@@ -587,7 +587,6 @@ function initScratchCard() {
     canvas.classList.add("revealed");
     fallbackBtn.classList.add("hidden");
 
-    // Unblur countdown smoothly once the date is revealed
     const cdGrid = $("countdownGrid");
     const cdNote = $("countdownLockNote");
     if (cdGrid) cdGrid.classList.remove("is-locked");
@@ -675,7 +674,7 @@ function setupScrollReveal() {
 }
 
 /* ==================== 11. GOOGLE SHEETS DATABASE (RSVP + LIVE PUBLIC WISHES) ==================== */
-const FALLBACK_KEY = "lakshmi_abhinav_wishes_v4";
+const FALLBACK_KEY = "abhinav_lakshmi_wishes_v5";
 const SEED_WISHES = [
   {
     name: "जयेश",
@@ -741,7 +740,6 @@ async function initDatabase() {
     return;
   }
 
-  // Show Jayesh's seed instantly while fetching live Google Sheet rows
   renderWishes(SEED_WISHES);
 
   try {
@@ -779,7 +777,6 @@ $("wishForm").addEventListener("submit", async (e) => {
 
   try {
     if (hasSheetsBackend()) {
-      // text/plain avoids CORS preflight OPTIONS failure on Google Apps Script
       const res = await fetch(SITE_CONFIG.googleSheetsUrl, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },

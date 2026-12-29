@@ -5,21 +5,20 @@
   vidaiDateDisplay: "27 जनवरी 2027",
 
   couple: {
-    brideShort: "लक्ष्मी",
     groomShort: "अभिनव",
-    brideFull: "आयु. लक्ष्मी गुप्ता",
+    brideShort: "लक्ष्मी",
     groomFull: "चि. अभिनव गुप्ता",
-    brideParents: "सुपुत्री: श्रीमती पार्वती देवी एवं स्व. सुरेश गुप्ता",
+    brideFull: "आयु. लक्ष्मी गुप्ता",
     groomParents: "सुपुत्र: श्रीमती नीतू गुप्ता एवं श्री बलदाऊ गुप्ता",
-    brideCity: "सदर बाजार कैंट, वाराणसी",
-    groomCity: "औसानगंज, वाराणसी"
+    brideParents: "सुपुत्री: श्रीमती पार्वती देवी एवं स्व. सुरेश गुप्ता",
+    groomCity: "औसानगंज, वाराणसी",
+    brideCity: "सदर बाजार कैंट, वाराणसी"
   },
 
   invocation: "॥ श्री गणेशाय नमः ॥",
   shloka: "सर्व मंगल मांगल्ये शिवे सर्वार्थ साधिके।\nशरण्ये त्र्यम्बके गौरि नारायणि नमोऽस्तुते॥",
   blessingsLine: "बाबा श्री काशी विश्वनाथ जी एवं माँ अन्नपूर्णा जी के आशीर्वाद से",
 
-  // Pre-scratch poetic lines (zero date leak!)
   nandiText: {
     kicker: "गौरा–पार्वती की अनुकम्पा से",
     main: "प्रेम की पावन यात्रा",
@@ -30,7 +29,6 @@
   defaultGuestName: "प्रिय परिजन",
   defaultGuestMode: "family",
 
-  // Opening choreography (milliseconds)
   timings: {
     doorStartDelay: 380,
     fallbackDoorDurationMs: 5200,
@@ -71,7 +69,7 @@
     {
       title: "शुभ विवाह",
       date: "मंगलवार, 26 जनवरी 2027",
-      time: "रात्रि (लग्नानुसार)",
+      time: "लग्नानुसार",
       note: "पाणिग्रहण संस्कार एवं अग्नि के समक्ष सात पवित्र वचन",
       image: "assets/images/event-vivah.jpeg"
     },
@@ -123,6 +121,5 @@
     corner: "assets/images/corner-motif.jpeg"
   },
 
-  // Step 3 mein Apps Script deploy karke apna /exec URL yahan paste karo
   googleSheetsUrl: "https://script.google.com/macros/s/AKfycbwF7tHoPYguF-2fvGCQs3SEu_MVgnF8ycMJmSn66xjSyRvt9JdJPnnMvJkIxAc_4Ynq3w/exec"
 };
