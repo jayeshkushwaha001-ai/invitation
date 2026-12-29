@@ -20,7 +20,97 @@ function preloadAndDecodeImages() {
   });
 }
 
-/* ==================== 1. PERSONALISATION (?to=...&mode=family|solo|none&p=...) ==================== */
+/* ==================== 1. SHARED VELVET ROSE PETAL SPRITE CACHE ==================== */
+const ROSE_PALETTES = [
+  { base: "#5B0621", mid: "#91123C", outer: "#C21F56", rim: "#E25B89", vein: "rgba(65,4,24,0.22)", edge: "rgba(95,10,38,0.28)" },
+  { base: "#7E0E38", mid: "#BD1D58", outer: "#E44A82", rim: "#F893B8", vein: "rgba(110,12,48,0.18)", edge: "rgba(130,20,62,0.24)" },
+  { base: "#9C1E4D", mid: "#D43B74", outer: "#F279A6", rim: "#FDBAD3", vein: "rgba(140,26,70,0.16)", edge: "rgba(162,40,86,0.22)" },
+  { base: "#B74171", mid: "#E675A0", outer: "#F9B2CD", rim: "#FFE1EC", vein: "rgba(155,48,90,0.14)", edge: "rgba(182,78,118,0.24)" },
+  { base: "#CA6B93", mid: "#F1A2C0", outer: "#FDD4E4", rim: "#FFF2F7", vein: "rgba(168,72,110,0.13)", edge: "rgba(190,104,138,0.26)" },
+  { base: "#D6A3B7", mid: "#F3CFD9", outer: "#FFF0F5", rim: "#FFFFFF", vein: "rgba(180,115,140,0.12)", edge: "rgba(196,130,156,0.3)" }
+];
+
+let cachedPetalSprites = null;
+function getRosePetalSprites() {
+  if (cachedPetalSprites) return cachedPetalSprites;
+
+  cachedPetalSprites = ROSE_PALETTES.map((palette) => {
+    const size = 96;
+    const c = document.createElement("canvas");
+    c.width = size;
+    c.height = size;
+    const g = c.getContext("2d");
+    g.translate(size / 2, size / 2);
+
+    const rx = 26;
+    const ry = 31;
+
+    const definePath = () => {
+      g.beginPath();
+      g.moveTo(0, ry);
+      g.bezierCurveTo(rx * 0.95, ry * 0.55, rx * 1.18, -ry * 0.25, rx * 0.72, -ry * 0.85);
+      g.bezierCurveTo(rx * 0.42, -ry * 1.18, rx * 0.14, -ry * 0.96, 0, -ry * 0.76);
+      g.bezierCurveTo(-rx * 0.16, -ry * 0.98, -rx * 0.46, -ry * 1.16, -rx * 0.74, -ry * 0.82);
+      g.bezierCurveTo(-rx * 1.16, -ry * 0.22, -rx * 0.94, ry * 0.58, 0, ry);
+      g.closePath();
+    };
+
+    // Velvet radial shading from dark petal base to soft blush edge
+    definePath();
+    const grad = g.createRadialGradient(0, ry * 0.52, 4, 0, -ry * 0.25, ry * 1.48);
+    grad.addColorStop(0, palette.base);
+    grad.addColorStop(0.42, palette.mid);
+    grad.addColorStop(0.86, palette.outer);
+    grad.addColorStop(1, palette.rim);
+    g.fillStyle = grad;
+    g.fill();
+
+    // Inner cupped depth & delicate organic veins
+    g.save();
+    definePath();
+    g.clip();
+
+    const fold = g.createLinearGradient(-rx, -ry * 0.4, rx * 0.8, ry * 0.2);
+    fold.addColorStop(0, "rgba(255, 240, 246, 0.22)");
+    fold.addColorStop(0.48, "rgba(0, 0, 0, 0)");
+    fold.addColorStop(1, "rgba(85, 8, 36, 0.22)");
+    g.fillStyle = fold;
+    g.fillRect(-size / 2, -size / 2, size, size);
+
+    g.strokeStyle = palette.vein;
+    g.lineWidth = 1.1;
+    g.lineCap = "round";
+    [-0.48, -0.22, 0.04, 0.28, 0.5].forEach((spread) => {
+      g.beginPath();
+      g.moveTo(0, ry * 0.92);
+      g.quadraticCurveTo(rx * spread * 0.65, 0, rx * spread * 1.12, -ry * 0.82);
+      g.stroke();
+    });
+
+    // Subtle upper rim sheen
+    g.strokeStyle = "rgba(255, 245, 250, 0.45)";
+    g.lineWidth = 1.4;
+    g.beginPath();
+    g.moveTo(-rx * 0.72, -ry * 0.72);
+    g.bezierCurveTo(-rx * 0.4, -ry * 1.06, -rx * 0.14, -ry * 0.9, 0, -ry * 0.72);
+    g.bezierCurveTo(rx * 0.14, -ry * 0.9, rx * 0.4, -ry * 1.06, rx * 0.7, -ry * 0.72);
+    g.stroke();
+
+    g.restore();
+
+    // Soft contour so blush petals stay crisp over light ivory paper
+    definePath();
+    g.strokeStyle = palette.edge;
+    g.lineWidth = 0.8;
+    g.stroke();
+
+    return c;
+  });
+
+  return cachedPetalSprites;
+}
+
+/* ==================== 2. PERSONALISATION (?to=...&mode=family|solo|none&p=...) ==================== */
 function setupPersonalisation() {
   const params = new URLSearchParams(window.location.search);
   const rawName = (params.get("to") || "").trim();
@@ -53,7 +143,7 @@ function setupPersonalisation() {
   if (rawName) $("senderName").value = guestName;
 }
 
-/* ==================== 2. HYDRATE CONTENT + WORD-SPLIT SHLOKA + TIMELINE ==================== */
+/* ==================== 3. HYDRATE CONTENT + WORD-SPLIT SHLOKA + TIMELINE ==================== */
 function hydrateConfig() {
   const c = SITE_CONFIG.couple;
   $("nandiKicker").textContent = SITE_CONFIG.nandiText.kicker;
@@ -111,7 +201,7 @@ function hydrateConfig() {
   $("footerContact").textContent = `संपर्क: ${SITE_CONFIG.contact.name} • ${SITE_CONFIG.contact.phones.join(" / ")}`;
 }
 
-/* ==================== 3. SAFE PHOTO SLOT FALLBACKS ==================== */
+/* ==================== 4. SAFE PHOTO SLOT FALLBACKS ==================== */
 function setupPhotoSlots() {
   document.querySelectorAll("[data-slot]").forEach((wrapper) => {
     const img = wrapper.querySelector(".real-photo");
@@ -129,7 +219,7 @@ function setupPhotoSlots() {
   });
 }
 
-/* ==================== 4. DUAL AUDIO ENGINE ==================== */
+/* ==================== 5. DUAL AUDIO ENGINE ==================== */
 const shankhAudio = new Audio(SITE_CONFIG.audio.shankh);
 shankhAudio.preload = "auto";
 shankhAudio.volume = 0.96;
@@ -204,7 +294,7 @@ $("audioToggle").addEventListener("click", () => {
   updateAudioIcons();
 });
 
-/* ==================== 5. SILKY OPENING CHOREOGRAPHY ==================== */
+/* ==================== 6. SILKY OPENING CHOREOGRAPHY ==================== */
 $("openInviteBtn").addEventListener("click", () => {
   window.scrollTo(0, 0);
 
@@ -264,7 +354,7 @@ $("openInviteBtn").addEventListener("click", () => {
   }, kailashDoneAt);
 });
 
-/* ==================== 6. CACHED 60FPS FLOWER SHOWER ==================== */
+/* ==================== 7. REALISTIC 60FPS ROSE PETAL SHOWER (NO SPRINKLES) ==================== */
 let petalsRunning = false;
 function initBlessingPetalShower() {
   if (petalsRunning) return;
@@ -277,6 +367,7 @@ function initBlessingPetalShower() {
   if (!canvas || !wrap || !artBox || !coupleBox) return;
 
   const ctx = canvas.getContext("2d", { alpha: true });
+  const sprites = getRosePetalSprites();
   let w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
   let visible = true;
   let shivaOrigin = { x: 0, y: 0 };
@@ -306,7 +397,7 @@ function initBlessingPetalShower() {
     };
     coupleTarget = {
       x: cpR.left - wrapR.left + cpR.width * 0.5,
-      bottom: cpR.bottom - wrapR.top + 28
+      bottom: cpR.bottom - wrapR.top + 38
     };
   };
 
@@ -321,50 +412,47 @@ function initBlessingPetalShower() {
     { threshold: 0.04 }
   ).observe(wrap);
 
-  const TYPES = [
-    { kind: "petal", c1: "#D13B73", c2: "#981B4C", rx: 9.6, ry: 6.2 },
-    { kind: "petal", c1: "#F09BB8", c2: "#CC5B87", rx: 8.8, ry: 5.7 },
-    { kind: "petal", c1: "#F4A62A", c2: "#D86D14", rx: 8.2, ry: 5.1 },
-    { kind: "petal", c1: "#FFF5FA", c2: "#EAD3DF", rx: 7.2, ry: 4.4 },
-    { kind: "spark", c1: "#FFD9E8", c2: "#D14D83", rx: 2.6, ry: 2.6 }
-  ];
-
   const particles = [];
   function spawnFromHand(handKey, burst = false) {
     const o = handKey === "shiva" ? shivaOrigin : parvatiOrigin;
-    const isSpark = Math.random() < 0.2;
-    const t = isSpark ? TYPES[4] : TYPES[Math.floor(Math.random() * 4)];
+    const sprite = sprites[Math.floor(Math.random() * sprites.length)];
     const dxToCouple = coupleTarget.x - o.x;
+    const spreadDir = (Math.random() - 0.5) * 1.1;
 
     particles.push({
-      x: o.x + (Math.random() - 0.5) * 12,
-      y: o.y + (Math.random() - 0.5) * 8,
-      vx: (dxToCouple / (burst ? 118 : 148)) + (Math.random() - 0.5) * 0.75,
-      vy: (burst ? 0.55 : 0.38) + Math.random() * 1.15,
-      gravity: isSpark ? 0.014 : 0.022 + Math.random() * 0.014,
-      swayAmp: 0.42 + Math.random() * 0.85,
-      swayFreq: 0.025 + Math.random() * 0.03,
+      x: o.x + (Math.random() - 0.5) * 10,
+      y: o.y + (Math.random() - 0.5) * 6,
+      vx: (dxToCouple / (burst ? 128 : 158)) + spreadDir * 0.65,
+      vy: (burst ? 0.34 : 0.24) + Math.random() * 0.85,
+      gravity: 0.014 + Math.random() * 0.01,
+      maxVy: 1.55 + Math.random() * 0.55,
+      swayAmp: 0.65 + Math.random() * 1.05,
+      swayFreq: 0.022 + Math.random() * 0.024,
       phase: Math.random() * Math.PI * 2,
       flipPhase: Math.random() * Math.PI * 2,
-      flipSpeed: 0.045 + Math.random() * 0.055,
+      flipSpeed: 0.036 + Math.random() * 0.042,
+      tiltPhase: Math.random() * Math.PI * 2,
+      tiltSpeed: 0.028 + Math.random() * 0.032,
       rot: Math.random() * Math.PI * 2,
-      rotSpeed: (Math.random() - 0.5) * 0.048,
-      scale: 0.78 + Math.random() * 0.48,
+      rotSpeed: (Math.random() - 0.5) * 0.036,
+      size: 20 + Math.random() * 13,
       age: 0,
-      maxY: coupleTarget.bottom + Math.random() * 34,
+      maxY: coupleTarget.bottom + Math.random() * 44,
       alpha: 0,
-      t
+      sprite
     });
   }
 
-  for (let i = 0; i < 14; i++) {
+  // Lush staggered initial shower directly from both hands
+  for (let i = 0; i < 12; i++) {
     setTimeout(() => {
       spawnFromHand("shiva", true);
       spawnFromHand("parvati", true);
-    }, 180 + i * 110);
+    }, 160 + i * 130);
   }
 
-  let frame = 0, lastTime = performance.now();
+  let frame = 0;
+  let lastTime = performance.now();
   function animate(now) {
     requestAnimationFrame(animate);
     if (!visible) { lastTime = now; return; }
@@ -374,33 +462,35 @@ function initBlessingPetalShower() {
     ctx.clearRect(0, 0, w, h);
     frame += dt;
 
+    // Gentle wide aura at both palms (no hard sparkling dots)
     [shivaOrigin, parvatiOrigin].forEach((o, i) => {
-      const pulse = 1 + Math.sin(frame * 0.05 + i) * 0.14;
-      const g = ctx.createRadialGradient(o.x, o.y, 1, o.x, o.y, 28 * pulse);
-      g.addColorStop(0, "rgba(255, 214, 232, 0.46)");
-      g.addColorStop(1, "rgba(255, 214, 232, 0)");
+      const pulse = 1 + Math.sin(frame * 0.032 + i) * 0.1;
+      const g = ctx.createRadialGradient(o.x, o.y, 2, o.x, o.y, 34 * pulse);
+      g.addColorStop(0, "rgba(255, 224, 236, 0.24)");
+      g.addColorStop(1, "rgba(255, 224, 236, 0)");
       ctx.fillStyle = g;
       ctx.beginPath();
-      ctx.arc(o.x, o.y, 28 * pulse, 0, Math.PI * 2);
+      ctx.arc(o.x, o.y, 34 * pulse, 0, Math.PI * 2);
       ctx.fill();
     });
 
-    if (Math.floor(frame) !== Math.floor(frame - dt) && Math.floor(frame) % 16 === 0 && particles.length < 55) {
-      spawnFromHand(Math.random() < 0.5 ? "shiva" : "parvati", false);
+    if (Math.floor(frame) !== Math.floor(frame - dt) && Math.floor(frame) % 18 === 0 && particles.length < 52) {
+      spawnFromHand("shiva", false);
+      if (Math.random() < 0.72) spawnFromHand("parvati", false);
     }
 
     for (let i = particles.length - 1; i >= 0; i--) {
       const p = particles[i];
       p.age += dt;
-      p.vy += p.gravity * dt;
-      if (p.vy > 2.4) p.vy = 2.4;
+      p.vy = Math.min(p.maxVy, p.vy + p.gravity * dt);
       p.x += (p.vx + Math.sin(p.age * p.swayFreq + p.phase) * p.swayAmp) * dt;
       p.y += p.vy * dt;
-      p.rot += p.rotSpeed * dt;
+      p.rot += (p.rotSpeed + Math.sin(p.age * p.swayFreq + p.phase) * 0.012) * dt;
       p.flipPhase += p.flipSpeed * dt;
+      p.tiltPhase += p.tiltSpeed * dt;
 
-      if (p.age < 12) p.alpha = p.age / 12;
-      else if (p.y > p.maxY - 62) p.alpha = Math.max(0, (p.maxY - p.y) / 62);
+      if (p.age < 14) p.alpha = p.age / 14;
+      else if (p.y > p.maxY - 72) p.alpha = Math.max(0, (p.maxY - p.y) / 72);
       else p.alpha = 0.96;
 
       if (p.y > p.maxY || p.alpha <= 0.01) {
@@ -408,47 +498,22 @@ function initBlessingPetalShower() {
         continue;
       }
 
+      const flipX = Math.max(0.28, Math.abs(Math.cos(p.flipPhase)));
+      const flipY = 0.76 + 0.24 * Math.abs(Math.cos(p.tiltPhase));
+
       ctx.save();
       ctx.globalAlpha = p.alpha;
       ctx.translate(p.x, p.y);
       ctx.rotate(p.rot);
-      const flipX = Math.max(0.24, Math.abs(Math.cos(p.flipPhase)));
-      ctx.scale(p.scale * flipX, p.scale);
-
-      if (p.t.kind === "spark") {
-        const rg = ctx.createRadialGradient(0, 0, 0, 0, 0, p.t.rx * 2.2);
-        rg.addColorStop(0, p.t.c1);
-        rg.addColorStop(1, "rgba(255,217,232,0)");
-        ctx.fillStyle = rg;
-        ctx.beginPath();
-        ctx.arc(0, 0, p.t.rx * 2.2, 0, Math.PI * 2);
-        ctx.fill();
-      } else {
-        const rx = p.t.rx, ry = p.t.ry;
-        const g = ctx.createLinearGradient(-rx, -ry, rx, ry);
-        g.addColorStop(0, p.t.c1);
-        g.addColorStop(1, p.t.c2);
-        ctx.fillStyle = g;
-        ctx.beginPath();
-        ctx.moveTo(0, -ry);
-        ctx.bezierCurveTo(rx * 1.15, -ry * 1.1, rx * 1.15, ry * 0.85, 0, ry * 1.18);
-        ctx.bezierCurveTo(-rx * 1.15, ry * 0.85, -rx * 1.15, -ry * 1.1, 0, -ry);
-        ctx.fill();
-
-        ctx.strokeStyle = "rgba(255,255,255,0.28)";
-        ctx.lineWidth = 0.7;
-        ctx.beginPath();
-        ctx.moveTo(0, -ry * 0.5);
-        ctx.lineTo(0, ry * 0.75);
-        ctx.stroke();
-      }
+      ctx.scale(flipX, flipY);
+      ctx.drawImage(p.sprite, -p.size / 2, -p.size / 2, p.size, p.size);
       ctx.restore();
     }
   }
   requestAnimationFrame(animate);
 }
 
-/* ==================== 7. SCROLL-SCRUBBED WORD-BY-WORD SHLOKA ==================== */
+/* ==================== 8. SCROLL-SCRUBBED WORD-BY-WORD SHLOKA ==================== */
 function setupShlokaWordReveal() {
   const section = $("shlokaSection");
   const words = Array.from(document.querySelectorAll(".shloka-word"));
@@ -474,7 +539,7 @@ function setupShlokaWordReveal() {
   update();
 }
 
-/* ==================== 8. LAZY OVAL SCRATCH CARD (ROSE-GOLD BLUSH FOIL) ==================== */
+/* ==================== 9. LAZY OVAL SCRATCH CARD (ROSE-GOLD BLUSH FOIL) ==================== */
 let scratchReady = false;
 function initScratchCardLazy() {
   const section = $("dateRevealSection");
@@ -502,6 +567,7 @@ function initScratchCard() {
 
   const ctx = canvas.getContext("2d", { willReadFrequently: true });
   const cCtx = confettiCanvas.getContext("2d");
+  const sprites = getRosePetalSprites();
   let w = 0, h = 0, scratching = false, revealed = false;
 
   const drawFoil = () => {
@@ -544,34 +610,38 @@ function initScratchCard() {
   drawFoil();
   window.addEventListener("resize", () => { if (!revealed) drawFoil(); }, { passive: true });
 
-  const burstConfetti = () => {
-    const bits = Array.from({ length: 44 }, () => ({
-      x: w / 2 + (Math.random() - 0.5) * 80,
-      y: h / 2 + (Math.random() - 0.5) * 40,
-      vx: (Math.random() - 0.5) * 5.2,
-      vy: -2.5 - Math.random() * 3.5,
-      s: 4 + Math.random() * 5,
-      c: ["#C43E75", "#F09BB8", "#9E1F54", "#F4A62A", "#FFF5FA"][Math.floor(Math.random() * 5)],
+  // Soft rose petal burst on date reveal (replaces square confetti)
+  const burstRosePetals = () => {
+    const bits = Array.from({ length: 30 }, () => ({
+      x: w / 2 + (Math.random() - 0.5) * 60,
+      y: h / 2 + (Math.random() - 0.5) * 30,
+      vx: (Math.random() - 0.5) * 4.4,
+      vy: -2.0 - Math.random() * 2.8,
+      s: 16 + Math.random() * 11,
+      sprite: sprites[Math.floor(Math.random() * sprites.length)],
       a: 1,
-      rot: Math.random() * Math.PI
+      rot: Math.random() * Math.PI * 2,
+      vr: (Math.random() - 0.5) * 0.08,
+      fp: Math.random() * Math.PI * 2
     }));
     const tick = () => {
       cCtx.clearRect(0, 0, w, h);
       let alive = false;
       bits.forEach((b) => {
-        b.vy += 0.14;
-        b.x += b.vx;
+        b.vy = Math.min(2.1, b.vy + 0.09);
+        b.x += b.vx + Math.sin(b.fp) * 0.45;
         b.y += b.vy;
-        b.rot += 0.12;
-        b.a -= 0.015;
+        b.rot += b.vr;
+        b.fp += 0.08;
+        b.a -= 0.013;
         if (b.a > 0) {
           alive = true;
           cCtx.save();
           cCtx.globalAlpha = b.a;
           cCtx.translate(b.x, b.y);
           cCtx.rotate(b.rot);
-          cCtx.fillStyle = b.c;
-          cCtx.fillRect(-b.s / 2, -b.s / 4, b.s, b.s / 2);
+          cCtx.scale(Math.max(0.32, Math.abs(Math.cos(b.fp))), 1);
+          cCtx.drawImage(b.sprite, -b.s / 2, -b.s / 2, b.s, b.s);
           cCtx.restore();
         }
       });
@@ -592,7 +662,7 @@ function initScratchCard() {
     if (cdGrid) cdGrid.classList.remove("is-locked");
     if (cdNote) cdNote.classList.add("hidden");
 
-    burstConfetti();
+    burstRosePetals();
   };
 
   const getPos = (e) => {
@@ -641,7 +711,7 @@ function initScratchCard() {
   fallbackBtn.addEventListener("click", revealAll);
 }
 
-/* ==================== 9. COUNTDOWN ==================== */
+/* ==================== 10. COUNTDOWN ==================== */
 function startCountdown() {
   const target = new Date(SITE_CONFIG.weddingDateISO).getTime();
   const pad = (n) => String(Math.max(0, n)).padStart(2, "0");
@@ -657,7 +727,7 @@ function startCountdown() {
   setInterval(tick, 1000);
 }
 
-/* ==================== 10. GENERAL SCROLL REVEAL ==================== */
+/* ==================== 11. GENERAL SCROLL REVEAL ==================== */
 function setupScrollReveal() {
   const observer = new IntersectionObserver(
     (entries) => {
@@ -673,7 +743,7 @@ function setupScrollReveal() {
   document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
 }
 
-/* ==================== 11. GOOGLE SHEETS DATABASE (RSVP + LIVE PUBLIC WISHES) ==================== */
+/* ==================== 12. GOOGLE SHEETS DATABASE (RSVP + LIVE PUBLIC WISHES) ==================== */
 const FALLBACK_KEY = "abhinav_lakshmi_wishes_v5";
 const SEED_WISHES = [
   {

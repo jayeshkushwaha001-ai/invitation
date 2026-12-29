@@ -1,5 +1,5 @@
 ﻿/* =========================================================
-   Abhinav & Lakshmi — Kailash × Kashi Pink Heritage Edition
+   Abhinav & Lakshmi — Kailash × Kashi Pink Cameo Edition
    ========================================================= */
 :root {
   /* Royal Pink Heritage Palette — readable, elegant & theme-matched */
@@ -9,7 +9,7 @@
   --pink-soft-dor: #E892B5;   /* Second blush-pink Mauli dor strand */
   --pink-berry: #7A244E;      /* Secondary headings, meta, days */
   --pink-dusty: #8A4C6B;      /* Muted rose-mauve notes & captions */
-  --pink-ink: #4A2136;        /* Crisp deep plum-pink body prose (replaces brown) */
+  --pink-ink: #4A2136;        /* Crisp deep plum-pink body prose */
   --pink-placeholder: #A9748D;
   --pink-blush: #FFD6E6;      /* Soft pink text/glow on dark overlays */
   --pink-mist: #F3C4D7;
@@ -525,10 +525,12 @@ body.locked {
   pointer-events: none;
 }
 
+/* ==================== ROYAL OVAL CAMEO COUPLE FRAME ==================== */
 .hero-couple-wrap {
   position: relative;
   z-index: 6;
-  margin-top: -17%;
+  margin-top: -19%;
+  padding: 0 12px;
   display: flex;
   justify-content: center;
   width: 100%;
@@ -537,23 +539,37 @@ body.locked {
 
 .hero-couple-frame {
   position: relative;
-  width: clamp(182px, 53vw, 228px);
-  aspect-ratio: 4 / 5;
-  border-radius: 999px 999px 20px 20px;
+  width: clamp(178px, 50vw, 222px);
+  aspect-ratio: 3 / 4;
+  border-radius: 50%;
   overflow: hidden;
-  border: 2.5px solid var(--pink-soft-dor);
+  border: 4px solid #FFF6FA;
   background: var(--ivory-card);
   box-shadow:
-    0 18px 38px rgba(158, 31, 84, 0.22),
-    0 0 0 5px rgba(245, 238, 226, 0.94),
-    0 0 0 6.5px rgba(196, 62, 117, 0.42);
+    0 0 0 1.8px var(--pink-mid),
+    0 0 0 6px #F6DFEA,
+    0 0 0 7.5px rgba(196, 128, 152, 0.85),
+    0 18px 40px rgba(109, 18, 58, 0.24);
+}
+
+.hero-couple-frame::after,
+.photo-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 3;
+  box-shadow:
+    inset 0 0 24px rgba(109, 18, 58, 0.22),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.55);
 }
 
 .kailash-text-block {
   position: relative;
   z-index: 7;
   width: 100%;
-  padding: 14px 18px 8px;
+  padding: 18px 18px 8px;
   text-align: center;
   margin-top: auto;
   margin-bottom: auto;
@@ -653,8 +669,8 @@ body.locked {
 
 @media (max-height: 700px) {
   .kailash-art-box { width: 108%; }
-  .hero-couple-frame { width: 164px; }
-  .kailash-text-block { padding-top: 10px; }
+  .hero-couple-frame { width: 152px; }
+  .kailash-text-block { padding-top: 12px; }
 }
 
 /* ==================== MAIN TEXTURED STATIONERY PAPER ==================== */
@@ -922,19 +938,26 @@ body.locked {
 
 .count-lbl { font-size: 0.82rem; color: var(--pink-dusty); }
 
-/* ==================== 5. SINGLE PHOTO SLOTS ==================== */
+/* ==================== 5. VAR & VADHU ROYAL OVAL CAMEO SLOTS ==================== */
 .photo-slot-card { text-align: center; }
 
 .photo-frame {
   position: relative;
+  width: 100%;
+  max-width: 240px;
+  margin: 0 auto;
   overflow: hidden;
-  border-radius: 999px 999px 14px 14px;
-  border: 1.5px solid rgba(212, 122, 160, 0.75);
+  border-radius: 50%;
+  border: 3.5px solid #FFF6FA;
   background: var(--ivory-card);
-  box-shadow: var(--shadow-soft);
+  box-shadow:
+    0 0 0 1.6px var(--pink-mid),
+    0 0 0 5px #F6DFEA,
+    0 0 0 6.5px rgba(196, 128, 152, 0.82),
+    0 14px 32px rgba(109, 18, 58, 0.18);
 }
 
-.aspect-4x5 { aspect-ratio: 4 / 5; }
+.aspect-4x5 { aspect-ratio: 3 / 4; }
 
 .real-photo {
   position: absolute;
@@ -942,7 +965,7 @@ body.locked {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 20%;
+  object-position: center 16%;
   z-index: 2;
 }
 
@@ -959,12 +982,13 @@ body.locked {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 14px;
+  padding: 24px 18px;
+  border-radius: 50%;
   background: linear-gradient(150deg, #fff7fb, #f4dfea);
   text-align: center;
 }
 
-.photo-placeholder .corner { width: 32px; height: 32px; opacity: 0.62; }
+.photo-placeholder .corner { display: none; }
 .hero-ph .ph-monogram { font-size: 1.85rem; }
 .hero-ph .ph-hint { font-size: 0.64rem; }
 
@@ -979,8 +1003,14 @@ body.locked {
 .ph-label { font-family: var(--font-heading); font-size: 0.88rem; color: var(--pink-berry); margin-top: 2px; }
 .ph-hint { margin-top: 4px; font-size: 0.68rem; color: var(--pink-dusty); font-family: ui-monospace, monospace; }
 
-.single-slots-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-.photo-caption { margin-top: 10px; font-family: var(--font-heading); font-size: 1.06rem; color: var(--pink-deep); }
+.single-slots-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px 20px;
+  padding: 0 4px;
+}
+
+.photo-caption { margin-top: 16px; font-family: var(--font-heading); font-size: 1.06rem; color: var(--pink-deep); }
 .photo-parents { margin-top: 2px; font-size: 0.82rem; color: var(--pink-dusty); line-height: 1.48; white-space: pre-line; }
 
 /* ==================== 6. FRAMELESS BLURRED-PHOTO TIMELINE ==================== */
